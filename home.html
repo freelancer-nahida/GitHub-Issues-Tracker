@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issues Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .modal-overlay {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 min-h-screen">
+
+    <nav class="bg-white border-b border-gray-200 px-6 py-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <i class="fa-brands fa-github text-2xl text-slate-900"></i>
+                <span class="text-xl font-bold text-slate-900">Issues Tracker</span>
+            </div>
+            <div class="flex items-center gap-2 w-full md:w-auto">
+                <input id="search-input" type="text" placeholder="Search issues..."
+                    class="w-full md:w-80 px-4 py-2 border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-indigo-500">
+                <button onclick="handleSearch()"
+                    class="bg-indigo-600 text-white px-5 py-2 rounded-lg font-bold hover:bg-indigo-700">Search</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6">
+        <div class="flex gap-2 mb-8">
+            <button onclick="filterData('all')" id="btn-all"
+                class="px-6 py-2 rounded-lg font-bold bg-indigo-600 text-white">All</button>
+            <button onclick="filterData('open')" id="btn-open"
+                class="px-6 py-2 rounded-lg font-bold bg-white text-slate-600 border">Open</button>
+            <button onclick="filterData('closed')" id="btn-closed"
+                class="px-6 py-2 rounded-lg font-bold bg-white text-slate-600 border">Closed</button>
+        </div>
+
+        <div class="bg-white border rounded-xl p-6 mb-8 flex justify-between items-center shadow-sm">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-800"><span id="issue-count" class="text-indigo-600">0</span>
+                    Issues</h2>
+                <p class="text-slate-500 text-sm">Project board tracking</p>
+            </div>
+            <div class="flex gap-4 text-xs font-bold uppercase tracking-wider">
+                <span class="text-green-600"><i class="fa-solid fa-circle text-[8px] mr-1"></i> Open</span>
+                <span class="text-purple-600"><i class="fa-solid fa-circle text-[8px] mr-1"></i> Closed</span>
+            </div>
+        </div>
+
+        <div id="loader-container" class="hidden flex-col items-center justify-center py-20">
+            <img src="https://i.gifer.com/ZZ5H.gif" alt="Loading" class="w-10 h-10 mb-4">
+            <p class="text-indigo-600 font-bold animate-pulse">Syncing data...</p>
+        </div>
+
+        <div id="issues-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </main>
+
+    <div id="modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 modal-overlay">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl relative overflow-hidden">
+            <button onclick="closeModal()"
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-2xl">&times;</button>
+            <div id="modal-content" class="p-8"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
